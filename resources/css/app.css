@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   SISTEMA DE DISEÑO — TPV Minimarket
+   Tokens, componentes y normalización de las vistas existentes
+   ===================================================================== */
+:root{
+  --brand:#0f7a5c; --brand-hover:#0c6249; --brand-soft:#effaf5;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e5e7eb; --line-2:#eef0f3;
+  --bg:#f5f6f8; --card:#fff; --radius:10px;
+  --side:#0e1726; --side-line:#1b2740; --side-text:#a8b3c7;
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01','tnum';overflow-x:hidden}
+h1,h2,h3,h4{letter-spacing:-.011em}
+[x-cloak]{display:none!important}
+::selection{background:#c9eadb}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cfd5de;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-thumb:hover{background:#aab3c0}
+
+/* ---------- Tarjetas ---------- */
+body .bg-white.rounded-2xl,body .bg-white.rounded-xl{border-radius:var(--radius)}
+body .rounded-2xl{border-radius:var(--radius)} body .rounded-3xl{border-radius:14px}
+body .shadow-md,body .shadow-lg,body .shadow-xl,body .shadow-sm{box-shadow:0 1px 2px rgba(15,23,42,.04);border:1px solid var(--line)}
+body .shadow-2xl{box-shadow:0 20px 50px -12px rgba(15,23,42,.35)}
+body .hover\:shadow-xl:hover,body .hover\:shadow-md:hover,body .hover\:shadow-lg:hover{box-shadow:0 2px 6px rgba(15,23,42,.08)}
+body .hover\:-translate-y-1:hover,body .hover\:-translate-y-0\.5:hover{transform:none}
+
+/* ---------- Botones ---------- */
+.gradient-primary,.gradient-card-1,.gradient-card-2,.gradient-card-3,.gradient-card-4{background:var(--brand)}
+.gradient-primary{transition:background .15s,box-shadow .15s}
+.gradient-primary:hover{background:var(--brand-hover)}
+.gradient-danger{background:#b42318}
+button,a.rounded-lg,a.rounded-xl{transition:background-color .15s,border-color .15s,color .15s,opacity .15s}
+button:disabled{cursor:not-allowed}
+body button.rounded-lg,body a.rounded-lg.font-semibold,body button.rounded-xl{font-weight:600}
+body .font-bold{font-weight:650}
+
+/* ---------- Formularios ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{
+  font-size:14px;border-color:#d5dae1!important;background-color:#fff;border-radius:8px!important;
+  transition:border-color .15s,box-shadow .15s}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select{min-height:40px}
+input::placeholder,textarea::placeholder{color:#9aa4b2}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--brand)!important;box-shadow:0 0 0 3px rgba(15,122,92,.14)!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:16px;height:16px}
+label.text-sm,label.block{color:var(--ink-2)}
+body .focus\:border-emerald-500:focus{border-color:var(--brand)!important}
+
+/* ---------- Tablas ---------- */
+main table{border-collapse:separate;border-spacing:0;width:100%}
+main thead{background:#f8f9fb!important}
+main thead th{font-size:11px!important;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)!important;
+  padding:11px 16px!important;border-bottom:1px solid var(--line);white-space:nowrap}
+main tbody td{padding-top:12px;padding-bottom:12px;vertical-align:middle;font-size:14px}
+main tbody tr{border-bottom:1px solid var(--line-2)}
+main tbody tr:last-child{border-bottom:0}
+main tbody tr:hover{background:#fafbfc}
+main div:has(> table){overflow-x:auto}
+main td.text-right,main th.text-right{font-variant-numeric:tabular-nums}
+
+/* ---------- Etiquetas de estado ---------- */
+body span.rounded-full,body span.rounded.text-xs,body span.rounded-lg.text-xs{font-weight:600;letter-spacing:.01em}
+
+/* ---------- Layout ---------- */
+.app-side{background:var(--side);color:#fff;width:248px}
+.app-brand{height:64px;padding:0 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--side-line)}
+.app-brand .mark{width:34px;height:34px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.app-nav{padding:14px 12px 24px;overflow-y:auto;height:calc(100vh - 64px)}
+.nav-label{padding:16px 10px 6px;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5f6e87}
+.nav-item{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:8px;color:var(--side-text);font-size:14px;font-weight:500;transition:background .12s,color .12s;position:relative}
+.nav-item i{font-size:17px;opacity:.85}
+.nav-item:hover{background:#17233a;color:#fff}
+.nav-item.active{background:#16263f;color:#fff}
+.nav-item.active::before{content:'';position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#3ecf9e}
+.nav-item.active i{color:#3ecf9e;opacity:1}
+.app-top{height:64px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.page-title{font-size:17px;font-weight:650;color:var(--ink);line-height:1.2}
+.page-sub{font-size:12.5px;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e4e8ee;color:var(--ink-2);display:grid;place-items:center;font-weight:650;font-size:13px}
+
+/* ---------- Imagen de producto (estándar único 1:1) ---------- */
+.pimg{position:relative;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:var(--tint,#eef1f5);display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(15,23,42,.06)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg .ph{color:var(--tone,#7b8798);display:grid;place-items:center;width:100%;height:100%}
+.pimg .ph i{width:36%;height:36%;font-size:inherit}
+.pimg-sm{width:44px}.pimg-md{width:64px}.pimg-lg{width:96px}.pimg-xl{width:160px}
+.pimg-fill{width:100%}
+
+/* ---------- Avisos ---------- */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:9px;font-size:14px;border:1px solid;margin-bottom:16px}
+.alert-ok{background:#f0faf5;border-color:#bfe6d3;color:#0a4e3b}
+.alert-err{background:#fdf3f2;border-color:#f3c5c0;color:#912018}
+.alert-warn{background:#fffaeb;border-color:#f3dd9b;color:#7a4b06}
+
+/* ---------- Estado vacío ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 16px;color:var(--muted)}
+.empty .ico{width:52px;height:52px;border-radius:14px;background:#eef1f5;display:grid;place-items:center;color:#8794a7;font-size:24px;margin-bottom:12px}
+.empty h4{color:var(--ink-2);font-weight:600;font-size:15px}
+
+/* ---------- Atajos de teclado ---------- */
+kbd{font:600 11px/1 'Inter',sans-serif;padding:3px 6px;border-radius:5px;background:#f1f3f6;border:1px solid #dfe3e9;color:#475569;border-bottom-width:2px}
+
+/* ---------- Móvil ---------- */
+@media (max-width:640px){
+  main table{font-size:13px}.hide-mobile{display:none!important}.text-3xl{font-size:1.5rem}
+}
+@media print{.app-side,.app-top,#toast-root,.no-print{display:none!important}.lg\:ml-\[248px\]{margin-left:0!important}.panel{box-shadow:none}}
+
+/* ---------- Acciones de tabla: iconos sobrios, color solo al pasar el cursor ---------- */
+main td a[class*="text-blue-"],main td a[class*="text-yellow-"],main td button[class*="text-yellow-"],main td button[class*="text-blue-"],
+main td a[class*="text-emerald-"].p-2,main td a[class*="text-purple-"]{color:#64748b}
+main td a[class*="text-blue-"]:hover,main td a[class*="text-yellow-"]:hover,main td button[class*="text-yellow-"]:hover,main td button[class*="text-blue-"]:hover{color:#0f172a;background:#f1f5f9}
+main td a[class*="text-red-"]:hover,main td button[class*="text-red-"]:hover{background:#fef2f2}
+main td a.p-2,main td button.p-2{border-radius:8px}
+
+/* =====================================================================
+   COMPONENTES REUTILIZABLES
+   ===================================================================== */
+@layer components{
+  .btn{@apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold border border-transparent whitespace-nowrap transition disabled:opacity-50 disabled:cursor-not-allowed}
+  .btn-primary{@apply bg-emerald-600 text-white hover:bg-emerald-700}
+  .btn-dark{@apply bg-slate-900 text-white hover:bg-slate-800}
+  .btn-secondary{@apply bg-white text-slate-700 border-slate-300 hover:bg-slate-50}
+  .btn-danger{@apply bg-red-600 text-white hover:bg-red-700}
+  .btn-ghost{@apply text-slate-600 hover:bg-slate-100}
+  .btn-sm{@apply h-8 px-3 text-[13px]}
+  .btn-icon{@apply h-9 w-9 p-0 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 inline-flex items-center justify-center}
+  .btn-icon-danger{@apply hover:bg-red-50 hover:text-red-600}
+  .panel{@apply bg-white border border-slate-200 rounded-xl}
+  .panel-head{@apply flex flex-wrap items-center justify-between gap-3 px-5 min-h-[56px] py-3 border-b border-slate-100}
+  .panel-title{@apply font-semibold text-slate-900 text-[15px]}
+  .panel-sub{@apply text-[13px] text-slate-500}
+  .panel-body{@apply p-5}
+  .field-label{@apply block text-[13px] font-medium text-slate-700 mb-1.5}
+  .field-help{@apply text-xs text-slate-500 mt-1.5}
+  .field-error{@apply text-xs text-red-600 mt-1.5}
+  .input{@apply w-full px-3 text-sm bg-white border border-slate-300 rounded-lg}
+  textarea.input{@apply py-2.5 min-h-[88px]}
+  .stat{@apply panel p-4 sm:p-5}
+  .stat-label{@apply text-[12px] font-medium text-slate-500}
+  .stat-value{@apply text-[24px] leading-tight font-semibold text-slate-900 mt-1 tracking-tight}
+  .badge{@apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold}
+  .badge-ok{@apply bg-emerald-50 text-emerald-800}
+  .badge-warn{@apply bg-amber-50 text-amber-800}
+  .badge-bad{@apply bg-red-50 text-red-700}
+  .badge-info{@apply bg-sky-50 text-sky-800}
+  .badge-neutral{@apply bg-slate-100 text-slate-700}
+  .modal-back{@apply fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4}
+  .modal-box{@apply bg-white rounded-2xl w-full max-w-lg p-6;box-shadow:0 24px 60px -12px rgba(15,23,42,.4)}
+  .tab-link{@apply flex items-center gap-2.5 h-10 px-3 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100}
+  .tab-link.active{@apply bg-slate-900 text-white}
+  .kv{@apply flex items-baseline justify-between gap-4 py-2.5 border-b border-slate-100 last:border-0 text-sm}
+  .kv dt{@apply text-slate-500}.kv dd{@apply font-medium text-slate-900 text-right}
+}
+main .input,main input.input,main select.input{min-height:40px}
+main tbody td{padding-left:16px;padding-right:16px}
+main thead th.text-center,main tbody td.text-center{text-align:center}
+
+input[type=file]{padding:6px 8px;font-size:13px;color:#475569}
+input[type=file]::file-selector-button{margin-right:12px;height:28px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:#f1f5f9}
